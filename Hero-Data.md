@@ -34,6 +34,12 @@ class MyHeroData extends HeroData<HeroArcher> {
         // Dispose of the summoned entity
         this.someEntity.remove();
     }
+
+    @Override
+    public void tick() {
+        // Teleport the entity above the player each tick
+        this.someEntity.teleport(player.getLocation().add(0, 2, 0));
+    }
 }
 
 public void playerDoesSomething(@NotNull HariantPlayer player) {
