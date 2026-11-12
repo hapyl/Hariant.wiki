@@ -4,6 +4,10 @@ Hero data is used to store hero-related per-player data, with automatic manageme
 
 Hero data is designed to exist as long as player exists, if player has died in the game, all hero data that belongs to them is cleared, and `dispose()` method is called to remove all the necessary objects, like summoned entities, etc.
 
+## Tickings
+
+Hero data has a built-in `tick()` method is called each tick the data exists for the player.
+
 ## Important
 
 **Each hero must have exactly one hero data associated with them.**
