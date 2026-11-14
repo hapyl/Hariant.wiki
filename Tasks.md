@@ -11,7 +11,7 @@ There are different types of built-in tasks:
 1. `HariantTask`
    1. The base task class.
 2. `HariantTickingTask`
-   1. A task implementation with built-in `tick` variable that is implemented after each iteration.
+   1. A task implementation with built-in `tick` variable that is incremented after each iteration.
 
 ## Scheduler
 
