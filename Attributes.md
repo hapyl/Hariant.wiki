@@ -72,3 +72,32 @@ class AttributeExamples {
     
 }
 ```
+
+## Conditional Attributes
+
+Sometimes, a talent is required to conditionally modify entity's attributes, which can be done by listening to `HariantDamageCalculationsEvent` event, which is called before damage calculations are done and allows modifying entity "snapshot" attributes, without modifying the real attributes. 
+
+This way of modifying **only** supports one way of modifying, which is `ADDITIVE`.
+
+An examples that will ignore 50% of entity's DEF if the attacker was a player who uses Archer:
+
+```java
+@EventHandler
+public void handleHariantDamageCalculationsEvent(HariantDamageCalculationsEvent ev) {
+    // Check if the attacker is player
+    if (!(ev.getAttacker() instanceof HariantPlayer player)) {
+        return;
+    }
+    
+    // Check if the attacker is ARCHER
+    if (!player.getHero().equals(HeroRegistry.ARCHER)) {
+        return;
+    }
+    
+    // Get the "snapshot" of entity attributes
+    final AttributesSnapshot entitySnapshot = ev.getEntitySnapshot();
+    
+    // Decrease entity DEFENSE by `50%` for this damage instance only
+    entitySnapshot.addModifier(AttributeModifierSnapshot.create(AttributeType.DEFENSE, -0.5));
+}
+```
