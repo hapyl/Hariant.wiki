@@ -29,43 +29,39 @@ For flat values, a whole number must be passed, as for additive and multiplicati
 ## Examples
 
 ```java
-class AttributeExamples {
+public void attributeExamples(@NotNull HariantPlayer player) {
+    // Get player's attributes
+    final AttributesInstance attributes = player.getAttributes();
     
-    void attributeExamples(@NotNull HariantPlayer player) {
-        // Get player's attributes
-        final AttributesInstance attributes = player.getAttributes();
-        
-        // Add a new modifier for 60 ticks (3s)
-        attributes.addModifier(new BuffModifier(player, 60));
-    }
+    // Add a new modifier for 60 ticks (3s)
+    attributes.addModifier(new BuffModifier(player, 60));
+}
+
+public static class BuffModifier extends AttributeModifier {
     
-    public static class BuffModifier extends AttributeModifier {
+    // `Decimal#ofPercentage` stores a fraction number and may be passed to modifier directly
+    private final Decimal attackIncrease = Decimal.ofPercentage(50);
+    
+    BuffModifier(@NotNull HariantEntity applier, int duration) {
+        super(
+                // The modifier key; modifiers with same keys override each other
+                Key.ofString("buff_modifier"),
+                // The player-friendly name for the modifier
+                Component.text("Buff Modifier"),
+                // The entity who applied the modifier, must not be null
+                applier,
+                // The duration of the modifier, in ticks, can be `Tick.INDEFINITE` for infinite modifier
+                duration
+        );
         
-        // `Decimal#ofPercentage` stores a fraction number and may be passed to modifier directly
-        private final Decimal attackIncrease = Decimal.ofPercentage(50);
+        // Modifies DEFENSE of the player by adding `50` to it's base value
+        of(AttributeType.DEFENSE, AttributeModifierType.FLAT, 50);
         
-        BuffModifier(@NotNull HariantEntity applier, int duration) {
-            super(
-                    // The modifier key; modifiers with same keys override each other
-                    Key.ofString("buff_modifier"),
-                    // The player-friendly name for the modifier
-                    Component.text("Buff Modifier"),
-                    // The entity who applied the modifier, must not be null
-                    applier,
-                    // The duration of the modifier, in ticks, can be `Tick.INDEFINITE` for infinite modifier
-                    duration
-            );
-            
-            // Modifies DEFENSE of the player by adding `50` to it's base value
-            of(AttributeType.DEFENSE, AttributeModifierType.FLAT, 50);
-            
-            // Modifies MAX_HEALTH of the player, by 70% of it's base value
-            of(AttributeType.MAX_HEALTH, AttributeModifierType.ADDITIVE, 0.7);
-            
-            // Modifies ATTACK of the player by 50% of it's base value
-            of(AttributeType.ATTACK, AttributeModifierType.MULTIPLICATIVE, attackIncrease);
-        }
+        // Modifies MAX_HEALTH of the player, by 70% of it's base value
+        of(AttributeType.MAX_HEALTH, AttributeModifierType.ADDITIVE, 0.7);
         
+        // Modifies ATTACK of the player by 50% of it's base value
+        of(AttributeType.ATTACK, AttributeModifierType.MULTIPLICATIVE, attackIncrease);
     }
     
 }
