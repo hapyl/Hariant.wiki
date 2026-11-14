@@ -9,7 +9,7 @@ heavily **not advised**, since it modifying the live attributes of an entity.
 
 ## Modifiers
 
-Attribute modifiers are can modify attributes without mutating the live values of the attributes.
+Attribute modifiers can modify attributes without mutating the live values of the attributes.
 
 A single modifier should generally not buff and debuff at the same time, because it makes it have "undefined" effect type. 
 
