@@ -13,8 +13,6 @@ Attribute modifiers can modify attributes without mutating the live values of th
 
 A single modifier should generally not buff and debuff at the same time, because it makes it have "undefined" effect type. 
 
-They mostly exist for temporary changes, like a buff or a debuff.
-
 ## Modifier Type
 
 There are three modifier types: `FLAT`, `ADDITIVE` and `MULTIPLICATIVE`.
